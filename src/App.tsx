@@ -1,88 +1,156 @@
-export default function App() {
+import {
+  SiElectron,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiVite,
+} from 'react-icons/si';
+import {
+  FaGithub,
+  FaComments,
+  FaExclamationCircle,
+  FaRocket,
+} from 'react-icons/fa';
+
+const REPO_URL =
+  'https://github.com/martink-rsa/quickstarter-5-electron-with-react-vite-typescript-tailwind-css';
+
+const techStack = [
+  { name: 'Electron', icon: SiElectron, color: '#47848F' },
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
+  { name: 'Vite', icon: SiVite, color: '#646CFF' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'Tailwind', icon: SiTailwindcss, color: '#06B6D4' },
+];
+
+function App() {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      <div className="text-center text-white max-w-2xl px-8">
-        <div className="mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-purple-500/30 mb-6">
-            <svg
-              className="w-10 h-10 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 10V3L4 14h7v7l9-11h-7z"
-              />
-            </svg>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-8">
+      <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 shadow-2xl p-10 max-w-lg w-full">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 mb-6 shadow-lg shadow-blue-500/25">
+            <SiElectron className="text-white text-3xl" />
           </div>
-          <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold text-white mb-3 tracking-tight">
             Quickstarter 5
           </h1>
-          <p className="text-lg text-gray-300 mb-6">
-            Electron + React + Vite + TypeScript + Tailwind CSS
+          <p className="text-slate-400 leading-relaxed">
+            A modern Electron desktop application starter with React, Vite,
+            TypeScript, and Tailwind CSS.
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {["Electron", "React", "Vite", "TypeScript", "Tailwind CSS"].map(
-            (tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 text-sm bg-white/10 rounded-full border border-white/20 text-gray-300"
+        <div className="mb-8">
+          <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4 text-center">
+            Tech Stack
+          </h2>
+          <div className="grid grid-cols-5 gap-3">
+            {techStack.map((tech) => (
+              <div
+                key={tech.name}
+                className="group flex flex-col items-center gap-2 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-200 cursor-default"
+                title={tech.name}
               >
-                {tech}
-              </span>
-            )
-          )}
+                <tech.icon
+                  className="text-2xl transition-transform duration-200 group-hover:scale-110"
+                  style={{ color: tech.color }}
+                />
+                <span className="text-xs text-slate-400 font-medium text-center">
+                  {tech.name}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 mb-8">
-          <h2 className="text-lg font-semibold mb-3 text-gray-200">
+        <div className="mb-8">
+          <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4 text-center">
             Get Started
           </h2>
-          <code className="block text-sm text-purple-300 bg-black/30 rounded-lg p-3 font-mono">
-            npm install && npm start
-          </code>
+          <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50 text-center">
+            <code className="text-sm text-emerald-400 font-mono">
+              npm install && npm start
+            </code>
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="https://github.com/martink-rsa/quickstarter-5-electron-with-react-vite-typescript-tailwind-css"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-lg border border-white/20 transition-all duration-200 hover:scale-105"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-            View on GitHub
-          </a>
-          <a
-            href="https://www.theroadtodev.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-lg transition-all duration-200 hover:scale-105 font-medium"
-          >
-            Learn Web Dev
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <a
+          href="https://www.theroadtodev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block mb-8 p-4 rounded-2xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 hover:from-orange-400 hover:via-pink-400 hover:to-purple-500 shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all duration-300 group hover:scale-[1.02]"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
+              <FaRocket className="text-2xl text-white group-hover:rotate-12 transition-transform duration-300" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-bold text-white">The Road to Dev</p>
+              <p className="text-xs text-white/80 mt-0.5">
+                Learn web development, software development, AI media
+                generation, and more for free
+              </p>
+              <p className="text-xs text-white/60 mt-1 font-mono">
+                www.theroadtodev.com
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4 text-center">
+            Links
+          </h2>
+          <div className="flex flex-col gap-3">
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all duration-200 group"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </svg>
-          </a>
+              <FaGithub className="text-xl text-slate-400 group-hover:text-white transition-colors" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-white">Repository</div>
+                <div className="text-xs text-slate-500">
+                  View source code on GitHub
+                </div>
+              </div>
+            </a>
+            <a
+              href={`${REPO_URL}/discussions`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all duration-200 group"
+            >
+              <FaComments className="text-xl text-slate-400 group-hover:text-white transition-colors" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-white">
+                  Discussions
+                </div>
+                <div className="text-xs text-slate-500">
+                  Ask questions and share ideas
+                </div>
+              </div>
+            </a>
+            <a
+              href={`${REPO_URL}/issues`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all duration-200 group"
+            >
+              <FaExclamationCircle className="text-xl text-slate-400 group-hover:text-white transition-colors" />
+              <div className="flex-1">
+                <div className="text-sm font-medium text-white">Issues</div>
+                <div className="text-xs text-slate-500">
+                  Report bugs and request features
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+export default App;
